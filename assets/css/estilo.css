@@ -1,0 +1,159 @@
+:root {
+  --verde: #00ff41;
+  --verde-suave: #00c030;
+  --verde-escuro: #003b10;
+  --fundo: #020a04;
+  --painel: rgba(0, 30, 10, 0.75);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--fundo);
+  color: var(--verde);
+  font-family: "Courier New", monospace;
+  min-height: 100vh;
+}
+
+#matrix {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+header, main, footer { position: relative; z-index: 1; }
+
+/* ---------- Topo e menu ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(2, 10, 4, 0.9);
+  border-bottom: 1px solid var(--verde-suave);
+  backdrop-filter: blur(6px);
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marca {
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: var(--verde);
+  text-decoration: none;
+  text-shadow: 0 0 10px var(--verde);
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+
+nav a {
+  color: var(--verde);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  border-color: var(--verde);
+  box-shadow: 0 0 12px var(--verde);
+  background: var(--verde-escuro);
+}
+
+/* ---------- Conteúdo ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+.hero {
+  text-align: center;
+  padding: 30px 0 10px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  letter-spacing: 10px;
+  text-shadow: 0 0 18px var(--verde);
+}
+
+.hero p { margin-top: 10px; color: var(--verde-suave); }
+
+/* ---------- Olho + reciclagem ---------- */
+.olho-wrap {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.piramide {
+  width: 200px;
+  filter: drop-shadow(0 0 12px var(--verde));
+}
+
+.pupila { animation: olhar 4s ease-in-out infinite; }
+
+@keyframes olhar {
+  0%, 100% { transform: translateX(-14px); }
+  50% { transform: translateX(14px); }
+}
+
+.anel {
+  position: absolute;
+  inset: 0;
+  animation: girar 24s linear infinite;
+}
+
+.anel span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 2rem;
+  text-shadow: 0 0 10px var(--verde);
+  transform: translate(-50%, -50%) rotate(calc(var(--i) * 60deg)) translateY(-150px);
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Cards com efeito 3D ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  perspective: 900px;
+  margin-top: 20px;
+}
+
+.card {
+  display: block;
+  background: var(--painel);
+  border: 1px solid var(--verde-suave);
+  border-radius: 8px;
+  padding: 24px;
+  color: var(--verde);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.2s;
+  transform-style: preserve-3d;
+}
+
+.card:hover { box-shadow: 0 0 22px var(--verde); }
+
+.card h2 { margin-bottom: 8px; transform: translateZ(30px); }
+.card p { color: var(--verde-suave); font-size: 0.9rem; }
+
+/* ---------- Rodapé ---------- */
+footer {
+  text-align: center;
+  padding: 24px;
+  margin-top: 30px;
+  border-top: 1px solid var(--verde-escuro);
+  color: var(--verde-suave);
+  font-size: 0.85rem;
+}

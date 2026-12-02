@@ -1,0 +1,24 @@
+# Configuracao local
+conexao.php
+
+# Banco de dados e backups
+*.sql
+
+# Arquivos temporarios
+*.log
+
+# Copias antigas
+auth copy/
+*copy*.php
+* copia*.php
+* Copia*.php
+apice copy*
+# Versoes antigas em PHP
+*.antigo.php
+
+# Copias antigas em JavaScript
+*copy*.js
+* Copia*.js
+# Arquivos do Windows
+Thumbs.db
+Desktop.ini
